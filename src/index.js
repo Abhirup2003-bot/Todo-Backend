@@ -12,12 +12,18 @@ app.use(express.json());
 app.use(urlencoded({ extended: true }));
 app.use(
   cors({
-    origin: " http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://todo-frontend-two-omega.vercel.app",
+    ],
     allowedHeaders: ["Content-Type", "Authorization"],
-    methods: ["GET", "POST", "PATCH", "DELETE"],
+    methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
     credentials: true,
   }),
 );
+app.get("/", (req, res) => {
+  res.send("Todo API is running 🚀");
+});
 
 app.use("/api/v1/todo", todoRoute);
 
@@ -30,5 +36,5 @@ dbConnect()
     });
   })
   .catch((error) => {
-    console.log("error while connecting db");
+    console.log("error while connecting db", error);
   });
